@@ -29,6 +29,7 @@
 
 ## Definition of done
 `npm run lint`, `npm run check:types`, `npm run check:i18n` and `npm run test` pass. New logic has a test as described in Tests.
+On a Windows checkout with `core.autocrlf=true`, `npm run lint` reports format issues in every file because of CRLF line endings. That is pre-existing: judge only the files you changed, and never run `lint:fix` on the whole repo to clear it.
 
 ## Token efficiency
 - Skip recaps unless the result is ambiguous or you need more input.
@@ -51,7 +52,7 @@ Tailwind v4 utility classes. Responsive. No unnecessary classes. Reuse shared co
 - If `DESIGN.md` says `Status: not decided`: pick a direction that fits the product and its audience, write it into `DESIGN.md`, set `Status: decided`, then build. Restyle `BaseTemplate` to match.
 - Once `DESIGN.md` is decided, every new screen follows it. Pick layout per page; there is no default container width.
 - Colors, fonts, radii and spacing scales go in `@theme` in `src/styles/global.css`, not as one-off values.
-- Demo code, to delete when a real feature replaces it: `src/components/{CounterForm,CurrentCount,DemoBadge,DemoBanner,Hello,Sponsors}.tsx`, `src/app/[locale]/(marketing)/{counter,portfolio}/`, `src/app/api/counter/`, `src/validations/CounterValidation.ts`, `counterSchema` in `src/models/Schema.ts` (drop the table with a new migration; never edit an applied one) and their `src/locales/*.json` keys. Importers to update: `src/app/[locale]/layout.tsx`, `src/app/[locale]/(marketing)/layout.tsx`, `src/app/[locale]/(marketing)/page.tsx`, `src/app/[locale]/(auth)/dashboard/page.tsx`.
+- Demo code, to delete when a real feature replaces it: `src/components/{CounterForm,CurrentCount,DemoBadge,DemoBanner,Hello,Sponsors}.tsx`, `src/app/[locale]/(marketing)/{counter,portfolio}/`, `src/app/api/counter/`, `src/validations/CounterValidation.ts`, `tests/e2e/Counter.e2e.ts`, `tests/integration/Counter.integ.ts`, `counterSchema` in `src/models/Schema.ts` (drop the table with a new migration; never edit an applied one) and their `src/locales/*.json` keys. Importers to update: `src/app/[locale]/layout.tsx`, `src/app/[locale]/(marketing)/layout.tsx`, `src/app/[locale]/(marketing)/page.tsx`, `src/app/[locale]/(auth)/dashboard/page.tsx`, `src/app/sitemap.ts`, `tests/e2e/Visual.e2e.ts`, `tests/e2e/Sanity.check.e2e.ts`.
 
 ## React
 - No `useMemo`/`useCallback` (React compiler handles it). Avoid `useEffect`.
