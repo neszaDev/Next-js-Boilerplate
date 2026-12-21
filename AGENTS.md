@@ -1,7 +1,7 @@
 # AGENTS
 
 ## Principles
-- Clarity and consistency over cleverness. Minimal changes. Match existing patterns.
+- Code: clarity and consistency over cleverness. Minimal changes. Match existing code patterns. These rules cover code structure, not visual design (see Visual design).
 - Keep components/functions short; break down when it improves structure.
 - TypeScript everywhere; no `any` unless isolated and necessary.
 - No unnecessary `try/catch`. Avoid casting; use narrowing.
@@ -43,7 +43,15 @@ Conventional Commits: `type: summary` without scope. The summary should be a sho
 All env vars validated in `Env.ts`; never read `process.env` directly.
 
 ## Styling
-Tailwind v4 utility classes. Reuse shared components. Responsive. No unnecessary classes.
+Tailwind v4 utility classes. Responsive. No unnecessary classes. Reuse shared components for behaviour (links, forms, auth, i18n); their look is free to change.
+
+## Visual design
+- The current look (`BaseTemplate`, gray text, `max-w-3xl` column, bordered header, demo pages) is an upstream placeholder, not a design system. Never copy it into new UI.
+- `DESIGN.md` holds this product's visual direction. Read it before building or restyling UI.
+- If `DESIGN.md` says `Status: not decided`: pick a direction that fits the product and its audience, write it into `DESIGN.md`, set `Status: decided`, then build. Restyle `BaseTemplate` to match.
+- Once `DESIGN.md` is decided, every new screen follows it. Pick layout per page; there is no default container width.
+- Colors, fonts, radii and spacing scales go in `@theme` in `src/styles/global.css`, not as one-off values.
+- Demo code, to delete when a real feature replaces it: `src/components/{CounterForm,CurrentCount,DemoBadge,DemoBanner,Hello,Sponsors}.tsx`, `src/app/[locale]/(marketing)/{counter,portfolio}/`, `src/app/api/counter/`, `src/validations/CounterValidation.ts`, `counterSchema` in `src/models/Schema.ts` (drop the table with a new migration; never edit an applied one) and their `src/locales/*.json` keys. Importers to update: `src/app/[locale]/layout.tsx`, `src/app/[locale]/(marketing)/layout.tsx`, `src/app/[locale]/(marketing)/page.tsx`, `src/app/[locale]/(auth)/dashboard/page.tsx`.
 
 ## React
 - No `useMemo`/`useCallback` (React compiler handles it). Avoid `useEffect`.

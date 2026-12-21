@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { AppConfig } from '@/utils/AppConfig';
 
+// Placeholder look from the upstream boilerplate: restyle it per product from DESIGN.md, don't copy it.
 export const BaseTemplate = (props: {
   leftNav: React.ReactNode;
   rightNav?: React.ReactNode;
